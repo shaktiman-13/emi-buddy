@@ -2,96 +2,98 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101b33">
-  <meta name="description" content="EMI Buddy helps you estimate loan EMIs, interest and repayment schedules.">
-  <title>EMI Buddy — Loan Calculator</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icons/icon-192.png">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
- <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="EMI Buddy">  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="EMI Buddy — a private, manual-entry loan and repayment planner.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EMI Buddy">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>EMI Buddy — Finance Dashboard</title>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="EMI Buddy home">
-      <span class="brand-mark">₹</span><span>EMI <b>Buddy</b></span>
-    </a>
-    <button id="themeToggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">☼</button>
-  </header>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="EMI Buddy home"><span class="brand-mark">E</span><span>EMI <b>Buddy</b><small>PERSONAL FINANCE</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span>▦</span> Overview</button>
+        <button class="nav-item" data-view="loans"><span>▤</span> My loans</button>
+        <button class="nav-item" data-view="calculator"><span>⌗</span> EMI calculator</button>
+        <button class="nav-item" data-view="payments"><span>↗</span> Payments</button>
+        <button class="nav-item" data-view="reports"><span>▥</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span>◈</span><div><b>Your data stays on this device</b><small>Manual entry · No bank connection</small></div></div>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      </div>
+    </aside>
 
-  <main class="shell">
-    <section class="intro">
-      <p class="eyebrow">SMARTER BORROWING STARTS HERE</p>
-      <h1>Know your EMI.<br><span>Plan with confidence.</span></h1>
-      <p class="subhead">A simple, clear view of what your loan could cost.</p>
-    </section>
+    <main class="main-area">
+      <header class="topbar">
+        <div><div class="date-label" id="todayLabel">PERSONAL FINANCE</div><div class="welcome">Good to see you<span class="period">.</span></div></div>
+        <div class="top-actions"><span class="secure-pill">● LOCAL DATA</span><button class="icon-button" id="themeToggle" aria-label="Toggle dark mode">☾</button><button class="avatar" aria-label="Profile">EB</button></div>
+      </header>
 
-    <section class="layout">
-      <form class="panel calculator" id="emiForm">
-        <div class="section-heading">
-          <div><p class="eyebrow">YOUR LOAN DETAILS</p><h2>Calculate your EMI</h2></div>
-          <span class="sparkle">✦</span>
+      <section class="view active" id="view-dashboard">
+        <div class="page-heading"><div><div class="eyebrow">YOUR FINANCIAL SNAPSHOT</div><h1>Overview</h1><p>A clearer picture of your loans and monthly commitments.</p></div><button class="primary-button" data-go="loans">＋ Add a loan</button></div>
+        <div class="stat-grid">
+          <article class="stat-card dark-card"><div class="stat-top"><span>Total outstanding</span><span class="stat-icon">◈</span></div><div class="stat-value" id="totalOutstanding">₹0</div><div class="stat-foot">Across your active loans</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Monthly commitments</span><span class="stat-icon blue-icon">↗</span></div><div class="stat-value" id="monthlyCommitments">₹0</div><div class="stat-foot">Combined monthly EMI</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Active loans</span><span class="stat-icon gold-icon">▤</span></div><div class="stat-value" id="activeLoans">0</div><div class="stat-foot">Loans you're tracking</div></article>
         </div>
-
-        <label class="field-label" for="loanType">Loan type</label>
-        <select id="loanType">
-          <option>Home loan</option><option>Car loan</option><option>Personal loan</option><option>Education loan</option>
-        </select>
-
-        <div class="field-block">
-          <div class="field-top"><label for="amount">Loan amount</label><output id="amountOut">₹25,00,000</output></div>
-          <input id="amount" type="range" min="50000" max="10000000" step="10000" value="2500000">
-          <div class="range-ends"><span>₹50,000</span><span>₹1 Cr</span></div>
-          <input id="amountNumber" class="number-input" type="number" min="1" max="100000000" value="2500000" aria-label="Loan amount in rupees">
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>Loan portfolio</h2><p>Your manually tracked accounts</p></div><button class="text-button" data-go="loans">View all →</button></div><div id="portfolioList" class="portfolio-list"></div></article>
+          <article class="panel insight-panel"><div class="panel-heading"><div><h2>Monthly outlook</h2><p>Estimated EMI allocation</p></div><span class="mini-badge">OVERVIEW</span></div><div class="outlook-number" id="outlookTotal">₹0</div><div class="outlook-caption">Total planned monthly repayments</div><div class="progress-track"><span id="outlookBar"></span></div><div class="insight-foot"><span>Loan records</span><b id="outlookCount">0</b></div><div class="tip-box">Tip: Keep balances and payment records updated to make this overview more useful.</div></article>
         </div>
-
-        <div class="field-block">
-          <div class="field-top"><label for="rate">Interest rate (per year)</label><output id="rateOut">8.5%</output></div>
-          <input id="rate" type="range" min="1" max="25" step="0.1" value="8.5">
-          <div class="range-ends"><span>1%</span><span>25%</span></div>
-        </div>
-
-        <div class="field-block">
-          <div class="field-top"><label for="years">Loan tenure</label><output id="yearsOut">20 years</output></div>
-          <input id="years" type="range" min="1" max="30" step="1" value="20">
-          <div class="range-ends"><span>1 year</span><span>30 years</span></div>
-        </div>
-        <p class="fineprint">Estimates are for planning only. Actual lender terms, fees and rates may differ.</p>
-      </form>
-
-      <section class="panel result-panel" aria-live="polite">
-        <p class="eyebrow">YOUR ESTIMATED MONTHLY EMI</p>
-        <div class="emi-value" id="emi">₹21,696</div>
-        <p class="result-caption">A steady monthly payment, based on your inputs.</p>
-        <div class="result-divider"></div>
-        <div class="metric"><span>Principal amount</span><strong id="principal">₹25,00,000</strong></div>
-        <div class="metric"><span>Total interest</span><strong id="interest">₹27,07,040</strong></div>
-        <div class="metric total"><span>Total repayment</span><strong id="total">₹52,07,040</strong></div>
-        <div class="chart-wrap">
-          <div class="donut" id="donut"><div class="donut-center"><strong>Breakdown</strong><span>Principal + interest</span></div></div>
-          <div class="legend">
-            <span><i class="dot principal-dot"></i>Principal <b id="principalPct">48%</b></span>
-            <span><i class="dot interest-dot"></i>Interest <b id="interestPct">52%</b></span>
-          </div>
-        </div>
+        <article class="panel activity-panel"><div class="panel-heading"><div><h2>Recent payments</h2><p>Payments you have entered manually</p></div><button class="text-button" data-go="payments">View activity →</button></div><div id="recentPayments" class="table-wrap"></div></article>
       </section>
-    </section>
 
-    <section class="panel schedule-panel">
-      <div class="section-heading schedule-heading">
-        <div><p class="eyebrow">AT A GLANCE</p><h2>Repayment snapshot</h2></div>
-        <button id="scheduleToggle" class="text-btn" type="button">Show yearly breakdown ↓</button>
-      </div>
-      <div class="table-scroll">
-        <table><thead><tr><th>Year</th><th>Opening balance</th><th>Principal paid</th><th>Interest paid</th><th>Closing balance</th></tr></thead>
-        <tbody id="scheduleBody"></tbody></table>
-      </div>
-      <p class="fineprint">This is an indicative reducing-balance schedule using monthly compounding assumptions.</p>
-    </section>
-    <footer>© <span id="year"></span> EMI Buddy <span>•</span> Made for clearer money decisions.</footer>
-  </main>
-  <script src="app.js"></script>
+      <section class="view" id="view-loans">
+        <div class="page-heading"><div><div class="eyebrow">YOUR BORROWING, ORGANIZED</div><h1>My loans</h1><p>Keep track of balances, rates and repayment commitments.</p></div><button class="primary-button" id="addLoanBtn">＋ Add a loan</button></div>
+        <div id="loansList" class="loan-grid"></div>
+      </section>
+
+      <section class="view" id="view-calculator">
+        <div class="page-heading"><div><div class="eyebrow">PLAN BEFORE YOU BORROW</div><h1>EMI calculator</h1><p>Estimate monthly repayments using the reducing-balance method.</p></div></div>
+        <div class="calculator-layout"><article class="panel form-panel">
+          <label>Loan type<select id="calcType"><option>Home loan</option><option>Car loan</option><option>Personal loan</option><option>Education loan</option><option>Other</option></select></label>
+          <label>Loan amount (₹)<input id="calcAmount" type="number" min="1" step="1000" value="2500000"></label>
+          <label>Annual interest rate (%)<input id="calcRate" type="number" min="0" max="60" step="0.1" value="8.5"></label>
+          <label>Tenure (years)<input id="calcYears" type="number" min="1" max="40" value="20"></label>
+          <button class="primary-button full-button" id="calcSave">Save this as a loan</button>
+        </article><article class="panel calc-result"><div class="eyebrow">ESTIMATED MONTHLY EMI</div><div class="calc-emi" id="calcEmi">₹21,696</div><p>Illustrative estimate. Actual lender calculations and fees may differ.</p><div class="result-row"><span>Principal amount</span><b id="calcPrincipal">₹25,00,000</b></div><div class="result-row"><span>Estimated interest</span><b id="calcInterest">₹27,07,040</b></div><div class="result-row total-row"><span>Total repayment</span><b id="calcTotal">₹52,07,040</b></div><div class="calc-disclaimer">This calculator is for planning only, not a loan offer or financial advice.</div></article></div>
+      </section>
+
+      <section class="view" id="view-payments">
+        <div class="page-heading"><div><div class="eyebrow">REPAYMENT HISTORY</div><h1>Payments</h1><p>Record payments you've made. Entries are not sent to a lender.</p></div><button class="primary-button" id="addPaymentBtn">＋ Record payment</button></div>
+        <article class="panel"><div id="paymentsList" class="table-wrap"></div></article>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="page-heading"><div><div class="eyebrow">YOUR NUMBERS, AT A GLANCE</div><h1>Reports</h1><p>A summary based only on the information you have entered.</p></div><button class="secondary-button" id="exportBtn">↓ Export CSV</button></div>
+        <div class="stat-grid"><article class="stat-card"><div class="stat-top"><span>Loan principal recorded</span></div><div class="stat-value" id="reportPrincipal">₹0</div></article><article class="stat-card"><div class="stat-top"><span>Outstanding balance</span></div><div class="stat-value" id="reportOutstanding">₹0</div></article><article class="stat-card"><div class="stat-top"><span>Payments recorded</span></div><div class="stat-value" id="reportPayments">0</div></article></div>
+        <article class="panel report-panel"><h2>Important note</h2><p>Reports are estimates generated from manually entered records. They are not bank statements, audited records, credit reports or lender-confirmed balances.</p></article>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-heading"><div><div class="eyebrow">PREFERENCES & PRIVACY</div><h1>Settings</h1><p>Control how EMI Buddy looks and how your data is stored.</p></div></div>
+        <article class="panel settings-panel"><div class="setting-row"><div><b>Appearance</b><p>Switch between light and dark themes.</p></div><button class="secondary-button" id="settingsTheme">Toggle theme</button></div><div class="setting-row"><div><b>Data storage</b><p>Your records are stored locally in this browser on this device. They are not synced or backed up automatically.</p></div><span class="local-tag">LOCAL ONLY</span></div><div class="setting-row"><div><b>Export your records</b><p>Download a JSON backup of your manually entered data.</p></div><button class="secondary-button" id="backupBtn">Export backup</button></div><div class="setting-row danger-row"><div><b>Clear all app data</b><p>Permanently remove loans and payment records from this browser.</p></div><button class="danger-button" id="clearDataBtn">Clear data</button></div></article>
+        <div class="security-copy">EMI Buddy is an independent personal finance planner. It is not a bank, lender or financial institution. Never enter bank passwords, card PINs, OTPs or other authentication secrets.</div>
+      </section>
+      <footer>EMI BUDDY <span>•</span> PERSONAL FINANCE, MADE CLEAR <span>•</span> <span id="year"></span></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-view="dashboard">▦<small>Home</small></button><button data-view="loans">▤<small>Loans</small></button><button data-view="calculator">⌗<small>Calculator</small></button><button data-view="payments">↗<small>Payments</small></button><button data-view="reports">▥<small>Reports</small></button></nav>
+
+  <dialog id="loanDialog"><form method="dialog" id="loanForm" class="dialog-form"><div class="dialog-head"><div><div class="eyebrow">LOAN DETAILS</div><h2>Add a loan</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div><label>Loan name<input name="name" required maxlength="50" placeholder="e.g. Home loan"></label><label>Loan type<select name="type"><option>Home loan</option><option>Car loan</option><option>Personal loan</option><option>Education loan</option><option>Other</option></select></label><div class="two-fields"><label>Original amount (₹)<input name="principal" type="number" min="1" required></label><label>Outstanding (₹)<input name="balance" type="number" min="0" required></label></div><div class="two-fields"><label>Annual rate (%)<input name="rate" type="number" min="0" max="60" step=".01" required></label><label>Monthly EMI (₹)<input name="emi" type="number" min="0" required></label></div><label>Next due date<input name="due" type="date"></label><button class="primary-button full-button" value="save">Save loan</button></form></dialog>
+
+  <dialog id="paymentDialog"><form method="dialog" id="paymentForm" class="dialog-form"><div class="dialog-head"><div><div class="eyebrow">PAYMENT ENTRY</div><h2>Record a payment</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div><label>Loan<select name="loanId" id="paymentLoan" required></select></label><div class="two-fields"><label>Amount (₹)<input name="amount" type="number" min="1" required></label><label>Date<input name="date" type="date" required></label></div><label>Note (optional)<input name="note" maxlength="80" placeholder="e.g. Monthly EMI"></label><p class="dialog-note">This records a note for your own tracking. It does not make or verify a bank payment.</p><button class="primary-button full-button" value="save">Save payment record</button></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
 </body>
 </html>
